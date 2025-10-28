@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Portfólio</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+
+        <div class="particulas"></div>
+
+        <nav class="navegacao">
+
+            <ul class="menu">
+                <li>
+                    <a href="#inicio" class="menu-link">Início</a>
+                </li>
+                <li>
+                    <a href="#sobre" class="menu-link">Sobre</a>
+                </li>
+                <li>
+                    <a href="#projetos" class="menu-link">Projetos</a>
+                </li>
+                <li>
+                    <a href="#contatos" class="menu-link">Contato</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main id="inicio" class="cabecalho">
+
+            <img src="img/theimis.png" alt="foto-perfil"
+                class="foto-perfil">
+            <h1>Theimis</h1>
+            <p class="cabecalho-sub-titulo">Desenvolvedor Front-End</p>
+
+        </main>
+
+        <section id="sobre" class="sobre">
+
+            <h2 class="sobre-titulo">Sobre mim</h2>
+            <div class="sobre-caixa">
+                <p class="sobre-paragrafo">Sou o Theimis, estudante de
+                    desenvolvimento front-end e apaixonado por tecnologia.
+                    Gosto de transformar ideias em interfaces bonitas e
+                    funcionais, unindo design e código para criar experiências
+                    únicas.
+                    Atualmente, estou focado em aprimorar minhas habilidades com
+                    HTML, CSS, JavaScript, React e TypeScript, sempre buscando
+                    evoluir a cada projeto.</p>
+            </div>
+        </section>
+
+        <section id="projetos" class="projetos">
+
+            <h2 class="projetos-titulo">Meus Projetos</h2>
+            <div class="projetos-caixa">
+
+                <div class="projetos-card">
+                    <img src="img/projeto1.png" alt="projeto1"
+                        class="projeto-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Projeto Nike</h3>
+                        <p class="paragrafo-projetos">Loja virtual moderna
+                            apresentando um layout básico dos tênis da Nike.</p>
+                    </div>
+                </div>
+
+                <div class="projetos-card">
+                    <img src="img/projeto2.png" alt="projeto2"
+                        class="projeto-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Sorteador</h3>
+                        <p class="paragrafo-projestos">Um sorteador simples e
+                            direto, criado para gerar números aleatórios de
+                            forma rápida.</p>
+                    </div>
+
+                </div>
+
+                <div class="projetos-card">
+                    <img src="img/projeto3.png" alt="projeto2"
+                        class="projeto-imagem">
+                    <div class="caixa-textos-projetos">
+                        <h3 class="info-projetos">Converso</h3>
+                        <p class="paragrafo-projetos">Aplicativo para conversão
+                            de moedas entre Dólar e Euro.
+                            Desenvolvido para exercitar lógica de
+                            programação.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contatos" class="contatos">
+            <h2 class="contatos-titulo">Entre em Contato</h2>
+            <form class="contato-formulario" id="formulario"
+                onsubmit="enviarwhats(event)">
+                <div class="grupo-form">
+                    <input type="text" name="nome" placeholder="Nome"
+                        class="campo-form" id="nome">
+                </div>
+
+                <div class="grupo-form">
+                    <textarea class="campo-form"
+                        placeholder="Digite sua mensagem aqui" rows="6"
+                        id="menssagem"></textarea>
+                </div>
+
+                <button type="submit" class="butao-form">Enviar
+                    Whatsapp</button>
+            </form>
+
+        </section>
+        <script>
+            function enviarwhats(event){
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const menssagem = document.getElementById('menssagem').value;
+            const telefone = '5588994259538'
+
+            const texto = `Olá!, Me Chamo ${nome}, ${menssagem}`
+            const msgFomatada = encodeURIComponent(texto);
+
+            const url = `https://wa.me/${telefone}?text=${msgFomatada}`
+
+            window.open(url,'_blank');
+            }
+
+
+
+        
+        </script>
+
+    </body>
+
+</html>
